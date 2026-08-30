@@ -1,0 +1,47 @@
+// Composable primitives for the pipeline / workflow diagrams on the
+// Overview, Demand Analysis and Methodology pages.
+import { ArrowDown, ArrowRight } from 'lucide-react'
+
+export function FlowNode({ title, detail, icon: Icon, accent = 'violet', compact = false }) {
+  const accentMap = {
+    violet: 'border-violet-500/30 shadow-glow-violet',
+    electric: 'border-electric-500/30 shadow-glow',
+    cyan: 'border-cyan-400/30',
+    slate: 'border-white/10',
+  }
+  return (
+    <div
+      className={`glass glass-hover rounded-xl border ${accentMap[accent] ?? accentMap.slate} ${
+        compact ? 'px-4 py-2.5' : 'px-5 py-4'
+      } text-center`}
+    >
+      <div className="flex items-center justify-center gap-2">
+        {Icon && <Icon className="h-4 w-4 text-violet-400" strokeWidth={2.2} />}
+        <div className={`font-semibold text-white ${compact ? 'text-[12.5px]' : 'text-[13.5px]'}`}>{title}</div>
+      </div>
+      {detail && <div className={`mt-1 text-slate-500 ${compact ? 'text-[11px]' : 'text-[12px]'}`}>{detail}</div>}
+    </div>
+  )
+}
+
+export function FlowArrow({ direction = 'down' }) {
+  const Icon = direction === 'down' ? ArrowDown : ArrowRight
+  return (
+    <div className={`flex items-center justify-center text-violet-500/50 ${direction === 'down' ? 'py-1' : 'px-1'}`}>
+      <Icon className="h-4 w-4 animate-pulse-slow" />
+    </div>
+  )
+}
+
+export function FlowSequence({ items, compact = false }) {
+  return (
+    <div className="flex flex-col items-stretch">
+      {items.map((item, i) => (
+        <div key={item.title} className="flex flex-col items-center">
+          <FlowNode {...item} compact={compact} />
+          {i < items.length - 1 && <FlowArrow direction="down" />}
+        </div>
+      ))}
+    </div>
+  )
+}
